@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-champagne-50 dark:bg-dark-600 text-dark-500 dark:text-champagne-100 font-sans antialiased selection:bg-gold-200 selection:text-dark-900 overflow-x-hidden transition-colors duration-300;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(243, 232, 255, 0.4) 0, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(139, 92, 246, 0.05) 0, transparent 50%),
+      radial-gradient(at 50% 100%, rgba(249, 245, 255, 0.6) 0, transparent 70%);
+  }
+
+  /* Smoothly shift background radial glows in dark mode */
+  .dark body {
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(46, 16, 101, 0.15) 0, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(139, 92, 246, 0.02) 0, transparent 50%),
+      radial-gradient(at 50% 100%, rgba(8, 12, 20, 0.95) 0, transparent 75%);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif tracking-wide;
+  }
+}
+
+@layer components {
+  /* Updated to beautiful royal ultraviolet gradients */
+  .gold-gradient {
+    background: linear-gradient(135deg, #C084FC 0%, #8B5CF6 50%, #6D28D9 100%);
+  }
+  
+  .gold-gradient-hover {
+    background: linear-gradient(135deg, #F3E8FF 0%, #E9D5FF 100%);
+  }
+
+  .dark-gold-gradient {
+    background: linear-gradient(135deg, #0B0F19 0%, #2E1065 100%);
+  }
+
+  .gold-text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #7C3AED 0%, #8B5CF6 50%, #5B21B6 100%);
+  }
+
+  .gold-text-glow {
+    text-shadow: 0 0 10px rgba(139, 92, 246, 0.4);
+  }
+
+  /* Glass Card - Toggles cleanly to translucent obsidian in dark mode */
+  .glass-card {
+    @apply bg-white/70 dark:bg-dark-500/40 backdrop-blur-md border border-gold-100/60 dark:border-dark-300/10 shadow-gold-sm rounded-2xl transition-all duration-300;
+  }
+
+  .glass-card-hover {
+    @apply hover:bg-white/90 dark:hover:bg-dark-500/60 hover:border-gold-300/40 dark:hover:border-dark-300/25 hover:shadow-gold-md hover:-translate-y-0.5;
+  }
+
+  /* Inputs - Toggles to dark slate inputs */
+  .gold-input {
+    @apply bg-white dark:bg-dark-600/70 border border-gold-200/60 dark:border-dark-300/10 rounded-xl px-4 py-3 text-dark-500 dark:text-champagne-100 placeholder-dark-300 dark:placeholder-dark-400 focus:outline-none focus:ring-2 focus:ring-gold-500/50 focus:border-gold-500 transition-all duration-200;
+  }
+
+  .gold-btn-primary {
+    @apply px-6 py-3 font-serif tracking-wider font-semibold text-white rounded-xl shadow-gold-md gold-gradient hover:opacity-95 hover:shadow-gold-glow focus:outline-none focus:ring-2 focus:ring-gold-500/60 active:scale-95 transition-all duration-200;
+  }
+
+  /* Secondary Button - Toggles to a polished dark-slate frame */
+  .gold-btn-secondary {
+    @apply px-6 py-3 font-serif tracking-wider font-semibold text-gold-700 dark:text-gold-300 bg-white/80 dark:bg-dark-500/50 border border-gold-200 dark:border-dark-300/10 rounded-xl shadow-gold-sm hover:bg-gold-50 dark:hover:bg-dark-500 hover:border-gold-400 dark:hover:border-dark-300/20 focus:outline-none focus:ring-2 focus:ring-gold-500/30 active:scale-95 transition-all duration-200;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-champagne-100/50 dark:bg-dark-500/10;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-gold-300/80 dark:bg-gold-800/80 rounded-full hover:bg-gold-500/90 dark:hover:bg-gold-600/90 transition-colors;
+}
+
+/* Forensic scanning line animation (Glowing ultraviolet) */
+.scan-line {
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, #8B5CF6 50%, transparent 100%);
+  box-shadow: 0 0 10px #8B5CF6, 0 0 20px #8B5CF6;
+}
+
+/* Spectrogram Grid Overlay (Faint purple) */
+.spectrogram-grid {
+  background-size: 15px 15px;
+  background-image: 
+    linear-gradient(to right, rgba(139, 92, 246, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 92, 246, 0.05) 1px, transparent 1px);
+}
+
+/* Print forensic report specific styling */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-page-break {
+    page-break-before: always;
+  }
+  .glass-card {
+    border: 1px solid #7C3AED !important;
+    background: white !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+}
